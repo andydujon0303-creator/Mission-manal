@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💛 Mission Manal 💛</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg,#ffe45e,#ffd000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.container{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  width:90%;
+  max-width:500px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:12px;
+  background:#ffbf00;
+  color:white;
+  margin-top:10px;
+}
+
+input{
+  padding:10px;
+  width:80%;
+  margin-top:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+.hidden{display:none;}
+
+#msg{
+  margin-top:15px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="start">
+<h1>💛 Mission Manal 💛</h1>
+<p>Une petite surprise t’attend 🍌</p>
+<button onclick="start()">Commencer</button>
+</div>
+
+<div id="game" class="hidden">
+<h2 id="q"></h2>
+<input id="a" placeholder="Réponse...">
+<button onclick="check()">Valider</button>
+<p id="msg"></p>
+</div>
+
+<div id="end" class="hidden">
+<h1>💛 Bravo Manal 💛</h1>
+<p>
+Tu es arrivée jusqu’au bout...
+<br><br>
+Certaines personnes rendent les journées meilleures sans même s’en rendre compte.
+<br><br>
+Toi, tu fais partie de ces personnes.
+<br><br>
+💌 — Andy
+</p>
+</div>
+
+</div>
+
+<script>
+let step=0;
+
+const questions=[
+{
+q:"Je peux être brisé sans être touché. Qui suis-je ?",
+a:["silence","le silence"]
+},
+{
+q:"Plus on m’en prend, plus je grandis. Qui suis-je ?",
+a:["trou","un trou"]
+},
+{
+q:"Je n’ai pas de bouche mais je parle. Qui suis-je ?",
+a:["echo","écho","l'echo","l’écho"]
+}
+];
+
+function start(){
+document.getElementById("start").classList.add("hidden");
+document.getElementById("game").classList.remove("hidden");
+show();
+}
+
+function show(){
+document.getElementById("q").innerText=questions[step].q;
+}
+
+function check(){
+let val=document.getElementById("a").value.toLowerCase().trim();
+
+if(questions[step].a.includes(val)){
+step++;
+document.getElementById("msg").innerText="🍌 Bien joué !";
+
+if(step>=questions.length){
+document.getElementById("game").classList.add("hidden");
+document.getElementById("end").classList.remove("hidden");
+}
+else{
+show();
+document.getElementById("a").value="";
+}
+}
+else{
+document.getElementById("msg").innerText="😂 Nope, essaie encore";
+}
+}
+</script>
+
+</body>
+</html>
